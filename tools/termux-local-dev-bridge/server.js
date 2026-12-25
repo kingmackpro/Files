@@ -15,15 +15,15 @@ const ROOT = await fs.realpath(path.resolve(configuredRoot));
 const MAX_FILE = 256 * 1024;
 const MAX_OUTPUT = 32 * 1024;
 const BLOCKED_DIRS = new Set([".git", "node_modules", ".venv", "venv", "__pycache__", ".ssh", ".gnupg", ".aws"]);
-const BLOCKED_NAMES = [/^\\.env($|\\.)/i, /\\.(pem|key|p12|pfx|keystore)$/i, /(^|\\.)(id_rsa|id_ed25519)$/i, /credentials/i, /secrets?/i];
+const BLOCKED_NAMES = [/^\.env($|\.)/i, /\.(pem|key|p12|pfx|keystore)$/i, /(^|\.)(id_rsa|id_ed25519)$/i, /credentials/i, /secrets?/i];
 
 function blocked(rel) {
-  return rel.split(/[\\\\/]+/).filter(Boolean).some(part =>
+  return rel.split(/[\\/]+/).filter(Boolean).some(part =>
     BLOCKED_DIRS.has(part) || BLOCKED_NAMES.some(rx => rx.test(part))
   );
 }
 function relativePath(value) {
-  if (typeof value !== "string" || !value || path.isAbsolute(value) || value.includes("\\0")) {
+  if (typeof value !== "string" || !value || path.isAbsolute(value) || value.includes("\0")) {
     throw new Error("Provide a non-empty relative project path.");
   }
   const rel = path.normalize(value);
