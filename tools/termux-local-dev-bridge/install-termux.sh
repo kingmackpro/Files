@@ -10,7 +10,7 @@ cat > run-server.sh <<'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-if [ -z "$DEV_BRIDGE_ROOT" ]; then
+if [ -z "${DEV_BRIDGE_ROOT:-}" ]; then
   echo "Set DEV_BRIDGE_ROOT to one trusted project directory." >&2
   exit 2
 fi
